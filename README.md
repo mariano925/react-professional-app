@@ -20,12 +20,15 @@ El componente `SearchBoard` consulta personajes por nombre y muestra nombre, ima
 
 ### Hooks personalizados
 
-- `useDebounce` espera 500 ms después de la última modificación del término y limpia el temporizador anterior.
-- `useFetch` realiza la petición y expone los estados `idle`, `loading`, `success` y `error`.
+- `useDebounce(value, delay)` actualiza el valor únicamente cuando transcurre el delay desde el último cambio. Limpia el temporizador anterior cuando cambia el valor o se desmonta el componente.
+- `useFetch(url, options)` acepta una URL y opciones estándar de Fetch API, y devuelve `{ data, isLoading, error, refetch }`. Cuando no hay URL, no inicia una petición.
+- `refetch()` fuerza una nueva petición, omite la respuesta cacheada para esa clave y reemplaza la entrada de caché si la petición termina correctamente.
 
-### Caché y cancelación de peticiones
+### Caché, expiración y cancelación de peticiones
 
-`useFetch` mantiene una caché en memoria con un `Map`, usando la URL como clave y almacenando solo respuestas exitosas. Utiliza `AbortController` y la limpieza del efecto para cancelar peticiones anteriores; ignora los errores de cancelación.
+`useFetch` mantiene una caché en memoria con un `Map` fuera del componente. La clave combina la URL con el método, los encabezados y las opciones de petición que afectan la respuesta. Se cachean únicamente respuestas exitosas de solicitudes `GET`; las entradas expiran a los cinco minutos y se eliminan al volver a consultar la caché. Los errores HTTP o de red no se almacenan.
+
+Cada petición usa `AbortController`: una nueva solicitud y el desmontaje cancelan la anterior. Las respuestas obsoletas no actualizan el estado, y las cancelaciones intencionales no se muestran como errores.
 
 ### Contexto de libros
 

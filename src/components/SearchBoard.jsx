@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import useDebounce from "../hooks/useDebounce";
 import useFetch from "../hooks/useFetch";
 
@@ -11,9 +11,13 @@ export default function SearchBoard() {
   const url = debouncedSearchTerm
     ? `${CHARACTERS_API_URL}${encodeURIComponent(debouncedSearchTerm)}`
     : "";
-  const { data, status, error } = useFetch(url);
+  const { data, isLoading, error, refetch } = useFetch(url);
   const isDebouncing = searchTerm.trim() !== debouncedSearchTerm;
-  const characters = Array.isArray(data?.results) ? data.results : [];
+  const isNotFound = error?.includes("HTTP 404");
+  const characters = useMemo(
+    () => (Array.isArray(data?.results) ? data.results : []),
+    [data],
+  );
 
   return (
     <section className="search-board">
@@ -26,17 +30,27 @@ export default function SearchBoard() {
         placeholder="Escribí un nombre"
       />
 
+      {debouncedSearchTerm && !isDebouncing && (
+        <button type="button" onClick={refetch} disabled={isLoading}>
+          Actualizar resultados
+        </button>
+      )}
+
       {!searchTerm.trim() ? (
         <p>Ingresá un nombre para buscar personajes.</p>
       ) : isDebouncing ? (
         <p>Actualizando búsqueda...</p>
-      ) : status === "loading" ? (
+      ) : isLoading ? (
         <p>Cargando personajes...</p>
-      ) : status === "error" ? (
-        <p role="alert">No se pudieron cargar los personajes: {error}</p>
-      ) : status === "success" && characters.length === 0 ? (
+      ) : error ? (
+        isNotFound ? (
+          <p>No se encontraron personajes con ese nombre.</p>
+        ) : (
+          <p role="alert">No se pudieron cargar los personajes: {error}</p>
+        )
+      ) : data && characters.length === 0 ? (
         <p>No se encontraron personajes con ese nombre.</p>
-      ) : status === "success" ? (
+      ) : data ? (
         <ul>
           {characters.map((character) => (
             <li key={character.id}>
