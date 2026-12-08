@@ -47,14 +47,16 @@ src/
 │   ├── MainContent.jsx
 │   ├── SearchBar.jsx
 │   ├── SearchBoard.jsx
+│   ├── Spinner.jsx
+│   ├── Spinner.css
 │   └── UserList.jsx
 ├── context/
 │   ├── BookContext.jsx
 │   └── bookContextValue.js
 ├── hooks/
 │   ├── useBooks.jsx
-│   ├── useDebounce.jsx
-│   └── useFetch.jsx
+│   ├── useDebounce.js
+│   └── useFetch.js
 ├── services/
 │   ├── api.js
 │   └── bookService.js
@@ -101,6 +103,15 @@ npm run build
 
 - `lint` ejecuta ESLint.
 - `build` genera la versión optimizada para producción.
+
+## Verificación manual
+
+1. Si todavía no están instaladas las dependencias, ejecutá `npm install`.
+2. Ejecutá `npm run dev` y abrí en el navegador la dirección local que muestra Vite.
+3. Buscá `Rick` o `Morty` y esperá los resultados.
+4. Repetí la misma búsqueda dentro de cinco minutos. En la pestaña Network del navegador, verificá que la respuesta provenga de la caché en memoria y no de una nueva solicitud.
+5. Presioná **Actualizar resultados** y verificá en Network que se realice una nueva solicitud.
+6. Buscá un nombre inexistente y comprobá que aparezca el mensaje de que no se encontraron personajes.
 
 ## API utilizada
 

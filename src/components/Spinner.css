@@ -1,0 +1,28 @@
+.spinner-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+.spinner-status__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.2rem solid #d1d5db;
+  border-top-color: #1d4ed8;
+  border-radius: 50%;
+  animation: spinner-rotation 0.75s linear infinite;
+}
+
+@keyframes spinner-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner-status__icon {
+    animation: none;
+  }
+}

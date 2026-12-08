@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import useDebounce from "../hooks/useDebounce";
-import useFetch from "../hooks/useFetch";
+import Spinner from "./Spinner";
+import useDebounce from "../hooks/useDebounce.js";
+import useFetch from "../hooks/useFetch.js";
 
 const CHARACTERS_API_URL =
   "https://rickandmortyapi.com/api/character/?name=";
@@ -41,7 +42,7 @@ export default function SearchBoard() {
       ) : isDebouncing ? (
         <p>Actualizando búsqueda...</p>
       ) : isLoading ? (
-        <p>Cargando personajes...</p>
+        <Spinner label="Cargando personajes..." />
       ) : error ? (
         isNotFound ? (
           <p>No se encontraron personajes con ese nombre.</p>
