@@ -1,58 +1,67 @@
 # React Profesional App
 
-Aplicación desarrollada con **React y Vite** como parte del aprendizaje de desarrollo frontend. El proyecto incorpora organización por componentes, contextos, hooks y servicios para consumir una API REST mediante Fetch API.
+Aplicación desarrollada con React y Vite. La pantalla principal incluye un buscador de personajes de Rick and Morty implementado con Fetch API y hooks personalizados.
 
-## 🚀 Tecnologías utilizadas
+## Tecnologías
 
-- React
-- Vite
+- React 19
+- Vite 8
 - JavaScript
-- Fetch API
+- Fetch API nativa
+- Context API
 - ESLint
-- JSONPlaceholder (API REST de prueba)
+- [The Rick and Morty API](https://rickandmortyapi.com/)
 
-## 📋 Funcionalidades
+## Funcionalidades
 
-### Consumo de API con Fetch
+### Búsqueda de personajes
 
-El proyecto implementa dos operaciones HTTP:
+El componente `SearchBoard` consulta personajes por nombre y muestra nombre, imagen, especie y estado. El término se codifica para formar la URL de la API.
 
-- **GET:** obtiene el listado de usuarios desde JSONPlaceholder.
-- **POST:** permite enviar datos de un usuario mediante una solicitud HTTP.
+### Hooks personalizados
 
-Las solicitudes están centralizadas en `src/services/api.js`, separando la lógica de comunicación con la API de los componentes visuales.
+- `useDebounce` espera 500 ms después de la última modificación del término y limpia el temporizador anterior.
+- `useFetch` realiza la petición y expone los estados `idle`, `loading`, `success` y `error`.
 
-### Gestión de estados
+### Caché y cancelación de peticiones
 
-El componente `UserList` utiliza los hooks de React:
+`useFetch` mantiene una caché en memoria con un `Map`, usando la URL como clave y almacenando solo respuestas exitosas. Utiliza `AbortController` y la limpieza del efecto para cancelar peticiones anteriores; ignora los errores de cancelación.
 
-- `useState` para administrar los datos, la carga y los errores.
-- `useEffect` para ejecutar la solicitud al montar el componente.
+### Contexto de libros
 
-La interfaz contempla estados de carga, errores y visualización de resultados.
+El proyecto conserva `BookContext`, `BookProvider`, `useBooks` y el servicio de búsqueda de libros. El contexto envuelve la aplicación; la búsqueda visible en la pantalla principal corresponde a Rick and Morty.
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 src/
+├── assets/
+│   └── .gitkeep
 ├── components/
 │   ├── BookCard.jsx
+│   ├── Footer.jsx
+│   ├── Header.jsx
+│   ├── MainContent.jsx
 │   ├── SearchBar.jsx
+│   ├── SearchBoard.jsx
 │   └── UserList.jsx
 ├── context/
 │   ├── BookContext.jsx
 │   └── bookContextValue.js
 ├── hooks/
 │   ├── useBooks.jsx
+│   ├── useDebounce.jsx
 │   └── useFetch.jsx
 ├── services/
 │   ├── api.js
 │   └── bookService.js
+├── App.css
 ├── App.jsx
+├── index.css
 └── main.jsx
 ```
 
-## ⚙️ Instalación y ejecución local
+## Instalación y ejecución local
 
 ### 1. Clonar el repositorio
 
@@ -80,38 +89,20 @@ npm run dev
 
 Vite mostrará en la terminal la dirección local para acceder a la aplicación.
 
-## 🧪 Verificaciones
-
-El proyecto incluye los siguientes comandos:
+## Verificaciones
 
 ```bash
 npm run lint
-```
-
-Ejecuta ESLint para verificar el código.
-
-```bash
 npm run build
 ```
 
-Genera la versión optimizada para producción.
+- `lint` ejecuta ESLint.
+- `build` genera la versión optimizada para producción.
 
-## 🌐 API utilizada
+## API utilizada
 
-**JSONPlaceholder**
+[The Rick and Morty API](https://rickandmortyapi.com/) proporciona los datos de personajes utilizados por el buscador.
 
-https://jsonplaceholder.typicode.com/
-
-Se utiliza para practicar solicitudes HTTP sin necesidad de desarrollar un backend propio.
-
-**Importante:** JSONPlaceholder simula las operaciones de escritura. Las solicitudes POST devuelven una respuesta de prueba, pero no guardan los datos de manera permanente.
-
-## 🔐 Mantenimiento y seguridad
-
-- Dependencias revisadas mediante `npm audit`.
-- Sin vulnerabilidades conocidas en la última auditoría realizada.
-- Rama principal `master` protegida mediante GitHub Rulesets contra eliminación y empujes forzados.
-
-## 📦 Repositorio
+## Repositorio
 
 https://github.com/mariano925/react-professional-app
