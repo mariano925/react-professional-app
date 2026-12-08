@@ -1,14 +1,17 @@
-import SearchBar from "./components/SearchBar";
-import UserList from "./components/UserList";
+import "./App.css";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import MainContent from "./components/MainContent";
 import { BookProvider } from "./context/BookContext";
 
 function App() {
   return (
     <BookProvider>
-      <h1>📚 Mi App de Libros</h1>
-      <SearchBar />
-      {/* Aquí luego mapearás los BookCard */}
-      <UserList />
+      <div className="app-layout">
+        <Header />
+        <MainContent />
+        <Footer />
+      </div>
     </BookProvider>
   );
 }

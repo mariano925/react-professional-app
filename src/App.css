@@ -1,0 +1,39 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 1.5rem 1rem;
+  color: #fff;
+  background-color: #1d4ed8;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.main-content {
+  width: min(64rem, calc(100% - 2rem));
+  flex: 1;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 5rem) 0;
+  text-align: center;
+}
+
+.main-content h2 {
+  margin: 0;
+}
+
+.app-footer {
+  padding: 1rem;
+  background-color: #e5e7eb;
+  text-align: center;
+}
+
+.app-footer p {
+  margin: 0;
+}
